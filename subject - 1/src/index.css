@@ -1,0 +1,277 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: 'Noto Serif JP', Georgia, serif;
+  --font-sans: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+
+  --animate-slow-spin: slowSpin 58s linear infinite;
+  --animate-seal-spin: slowSpin 30s linear infinite;
+  --animate-pulse-dot: pulseDot 1.9s ease-in-out infinite;
+  --animate-fade-rise: fadeRise 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-domain-expand: domainExpand 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes slowSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulseDot {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.48;
+    transform: scale(0.84);
+  }
+}
+
+@keyframes fadeRise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes domainExpand {
+  0% {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  25% {
+    opacity: 0.78;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.4);
+  }
+}
+
+@layer base {
+  html,
+  body {
+    height: 100%;
+    background: #060304;
+    color: #f6efe6;
+    font-family: var(--font-sans);
+    line-height: 1.5;
+    color-scheme: dark;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  #root {
+    min-height: 100svh;
+    width: 100%;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  ::selection {
+    background: rgba(220, 38, 38, 0.48);
+    color: #fff6ea;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #070404;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(212, 166, 87, 0.25);
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(220, 38, 38, 0.55);
+  }
+}
+
+/* =====================================================================
+   Dynamic Heian & Vessel Rank Theme Variables
+   ===================================================================== */
+
+.theme-login {
+  --accent: #dc2626;
+  --accent-bright: #ff6e6e;
+  --accent-glow: rgba(220, 38, 38, 0.44);
+  --accent-soft: rgba(220, 38, 38, 0.13);
+  --gold: #d4a657;
+  --gold-bright: #f0cf88;
+  --gold-soft: rgba(212, 166, 87, 0.12);
+  --gold-border: rgba(212, 166, 87, 0.44);
+  --bg-shell: #060304;
+  --bg-ambient-1: rgba(153, 27, 27, 0.28);
+  --bg-ambient-2: rgba(120, 53, 15, 0.12);
+  --btn-grad: linear-gradient(125deg, #6b1116 0%, #b91c1c 52%, #dc2626 100%);
+  --art-filter: saturate(1.08) contrast(1.06);
+  --hero-glaze: transparent;
+}
+
+.rank-grade-4 {
+  --accent: #64748b;
+  --accent-bright: #cbd5e1;
+  --accent-glow: rgba(148, 163, 184, 0.34);
+  --accent-soft: rgba(148, 163, 184, 0.14);
+  --gold: #94a3b8;
+  --gold-bright: #e2e8f0;
+  --gold-soft: rgba(148, 163, 184, 0.12);
+  --gold-border: rgba(148, 163, 184, 0.36);
+  --bg-shell: #07080b;
+  --bg-ambient-1: rgba(71, 85, 105, 0.28);
+  --bg-ambient-2: rgba(148, 163, 184, 0.12);
+  --btn-grad: linear-gradient(125deg, #272d38 0%, #475569 52%, #64748b 100%);
+  --art-filter: grayscale(0.92) contrast(1.08) brightness(0.84);
+  --hero-glaze: radial-gradient(circle at 50% 34%, rgba(203, 213, 225, 0.18), rgba(15, 23, 42, 0.42) 72%);
+}
+
+.rank-grade-3 {
+  --accent: #10b981;
+  --accent-bright: #6ee7b7;
+  --accent-glow: rgba(16, 185, 129, 0.38);
+  --accent-soft: rgba(16, 185, 129, 0.13);
+  --gold: #9ec28d;
+  --gold-bright: #c8e6b4;
+  --gold-soft: rgba(110, 231, 183, 0.12);
+  --gold-border: rgba(110, 231, 183, 0.36);
+  --bg-shell: #040907;
+  --bg-ambient-1: rgba(6, 95, 70, 0.3);
+  --bg-ambient-2: rgba(16, 185, 129, 0.14);
+  --btn-grad: linear-gradient(125deg, #064e3b 0%, #047857 52%, #10b981 100%);
+  --art-filter: hue-rotate(128deg) saturate(0.92) contrast(1.06) brightness(0.88);
+  --hero-glaze: radial-gradient(circle at 50% 34%, rgba(16, 185, 129, 0.22), rgba(4, 24, 18, 0.42) 72%);
+}
+
+.rank-grade-2 {
+  --accent: #3b82f6;
+  --accent-bright: #93c5fd;
+  --accent-glow: rgba(59, 130, 246, 0.42);
+  --accent-soft: rgba(59, 130, 246, 0.13);
+  --gold: #8ab4f8;
+  --gold-bright: #cfe2ff;
+  --gold-soft: rgba(147, 197, 253, 0.13);
+  --gold-border: rgba(147, 197, 253, 0.38);
+  --bg-shell: #04070e;
+  --bg-ambient-1: rgba(30, 64, 175, 0.3);
+  --bg-ambient-2: rgba(59, 130, 246, 0.16);
+  --btn-grad: linear-gradient(125deg, #172554 0%, #1d4ed8 52%, #3b82f6 100%);
+  --art-filter: hue-rotate(206deg) saturate(1.08) contrast(1.06) brightness(0.9);
+  --hero-glaze: radial-gradient(circle at 50% 34%, rgba(59, 130, 246, 0.24), rgba(5, 12, 32, 0.42) 72%);
+}
+
+.rank-grade-1 {
+  --accent: #9333ea;
+  --accent-bright: #d8b4fe;
+  --accent-glow: rgba(168, 85, 247, 0.44);
+  --accent-soft: rgba(147, 51, 234, 0.15);
+  --gold: #c9a7e8;
+  --gold-bright: #e9d5ff;
+  --gold-soft: rgba(192, 132, 252, 0.14);
+  --gold-border: rgba(216, 180, 254, 0.42);
+  --bg-shell: #08040d;
+  --bg-ambient-1: rgba(107, 33, 168, 0.32);
+  --bg-ambient-2: rgba(192, 132, 252, 0.16);
+  --btn-grad: linear-gradient(125deg, #3b0764 0%, #7e22ce 52%, #a855f7 100%);
+  --art-filter: hue-rotate(256deg) saturate(1.18) contrast(1.08) brightness(0.92);
+  --hero-glaze: radial-gradient(circle at 50% 34%, rgba(168, 85, 247, 0.26), rgba(18, 6, 30, 0.42) 72%);
+}
+
+.rank-special {
+  --accent: #dc2626;
+  --accent-bright: #ff6e6e;
+  --accent-glow: rgba(220, 38, 38, 0.5);
+  --accent-soft: rgba(220, 38, 38, 0.15);
+  --gold: #d4a657;
+  --gold-bright: #f0cf88;
+  --gold-soft: rgba(212, 166, 87, 0.13);
+  --gold-border: rgba(212, 166, 87, 0.44);
+  --bg-shell: #080203;
+  --bg-ambient-1: rgba(153, 27, 27, 0.34);
+  --bg-ambient-2: rgba(220, 38, 38, 0.18);
+  --btn-grad: linear-gradient(125deg, #5c0b10 0%, #b91c1c 52%, #ef4444 100%);
+  --art-filter: saturate(1.22) contrast(1.1) brightness(0.95);
+  --hero-glaze: radial-gradient(circle at 50% 34%, rgba(220, 38, 38, 0.24), rgba(18, 3, 4, 0.36) 74%);
+}
+
+.rank-heian {
+  --accent: #ea580c;
+  --accent-bright: #fbbf24;
+  --accent-glow: rgba(234, 88, 12, 0.48);
+  --accent-soft: rgba(234, 88, 12, 0.14);
+  --gold: #e3b25d;
+  --gold-bright: #fde09b;
+  --gold-soft: rgba(227, 178, 93, 0.15);
+  --gold-border: rgba(240, 200, 120, 0.48);
+  --bg-shell: #080403;
+  --bg-ambient-1: rgba(194, 65, 12, 0.28);
+  --bg-ambient-2: rgba(153, 27, 27, 0.22);
+  --btn-grad: linear-gradient(125deg, #7f1d1d 0%, #c2410c 52%, #ea580c 100%);
+  --art-filter: saturate(1.1) contrast(1.06) brightness(0.96);
+  --hero-glaze: radial-gradient(circle at 50% 34%, rgba(245, 158, 11, 0.18), rgba(16, 4, 2, 0.32) 74%);
+}
+
+/* Shoji lattice & washi ink grain textures */
+.hero-lattice {
+  background-image:
+    linear-gradient(rgba(212, 166, 87, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(212, 166, 87, 0.035) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(circle at 50% 45%, rgba(0, 0, 0, 0.55), transparent 82%);
+}
+
+.hero-grain {
+  background-image: repeating-radial-gradient(
+    circle at 17% 32%,
+    #f6e5c7 0,
+    #f6e5c7 1px,
+    transparent 1px,
+    transparent 4px
+  );
+}
+
+/* Diagonal slash sheen on primary CTA */
+.btn-slash::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 58%;
+  height: 100%;
+  background: linear-gradient(
+    110deg,
+    transparent,
+    rgba(255, 232, 186, 0.42),
+    transparent
+  );
+  transform: skewX(-24deg);
+  transition: left 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 1;
+}
+
+.btn-slash:hover:not(:disabled)::after {
+  left: 145%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-slash::after {
+    transition: none;
+  }
+}
